@@ -48,9 +48,19 @@ With 36 questions each one is ~3 points, so treat small gaps as noise. What hold
 keywords on paraphrased questions, and the reranker puts the right passage first most often (best
 recall@1 and MRR), at the cost of about a second of CPU time. Latency is on an Apple-silicon laptop.
 
-`uv run python -m evals.run_eval answers` grades the full pipeline: answer correctness (LLM judge
-against the reference answer), citation accuracy, grounding and whether unanswerable questions are
-declined. Results show on the site's Method page and as eval runs in llm-lens.
+**Answers** (all 45 questions, Claude Haiku 5.5 at low effort; correctness graded by the same model
+against the reference answer):
+
+| Retrieval | Correct (judge) | Cites the source page | Every sentence cited | Declines unanswerable | p50 | Cost per answer |
+|---|---|---|---|---|---|---|
+| Embedding search only | 91% | 83% | 53% | 100% | 2.5 s | $0.0007 |
+| Hybrid + cross-encoder rerank | 94% | 86% | 49% | 100% | 4.7 s | $0.0007 |
+
+Answers are almost always right and point at the right page. The strict check that every sentence
+carries a citation passes only about half the time: Haiku often leaves the opening summary sentence
+or a bullet uncited. Medium effort moved it from 49% to 56% at no gain in correctness, so the demo
+runs at low effort; a larger model is a one-line setting (`RHP_MODEL`). The UI marks each answer
+grounded or not.
 
 ## Run it
 

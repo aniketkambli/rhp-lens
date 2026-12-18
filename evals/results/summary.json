@@ -51,7 +51,32 @@
   "notes": [
     "A retrieval hit means a retrieved passage overlaps the pages of the passage the question was written from.",
     "Questions come from single passages, which favours keyword search a little; questions that need several chapters are not covered.",
+    "Correctness is graded by Claude against the reference answer (1, 0.5 or 0); spot-check the run in llm-lens before quoting it.",
     "Retrieval and reranking run locally on the CPU; cost is Claude tokens only.",
     "The keyword ranking function (ts_rank with length normalisation) was picked by comparing Postgres's options on this same set, so the keyword row is slightly optimistic."
+  ],
+  "answers": [
+    {
+      "mode": "vector",
+      "label": "Embedding search only",
+      "correctness": 0.9111,
+      "citation_accuracy": 0.8333,
+      "grounded": 0.5333,
+      "refusal_accuracy": 1.0,
+      "p50_ms": 2469.9,
+      "cost_per_answer_usd": 0.0007,
+      "run_id": "6a9726f783f245bf8d99edf3f544bf79"
+    },
+    {
+      "mode": "hybrid_rerank",
+      "label": "Hybrid + cross-encoder rerank",
+      "correctness": 0.9444,
+      "citation_accuracy": 0.8611,
+      "grounded": 0.4889,
+      "refusal_accuracy": 1.0,
+      "p50_ms": 4747.8,
+      "cost_per_answer_usd": 0.0007,
+      "run_id": "41cc54a32614449c8c03b48b82c1ed0e"
+    }
   ]
 }

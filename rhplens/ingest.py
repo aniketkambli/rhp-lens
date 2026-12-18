@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 import time
 
 from psycopg.types.json import Jsonb
@@ -65,10 +66,18 @@ def report_document(slug: str) -> None:
     with db.pool().connection() as conn:
         conn.execute(
             "UPDATE documents SET summary = %s, report = %s, company = coalesce(%s, company) WHERE id = %s",
-            [Jsonb(summary), Jsonb(report), summary.get("company") or None, slug],
+            [Jsonb(summary), Jsonb(report), _company(summary), slug],
         )
     llmlens.flush()
     print(f"{slug}: report {report['counts']} in {time.perf_counter() - t0:.0f}s")
+
+
+def _company(summary: dict) -> str | None:
+    """The summary's company name, unless the model wrote a placeholder instead of a name."""
+    name = (summary.get("company") or "").strip()
+    if not name or len(name) > 80 or re.search(r"not (stated|found|given)|unknown|passages?", name, re.I):
+        return None
+    return name
 
 
 def main() -> None:
@@ -76,9 +85,23 @@ def main() -> None:
     ap.add_argument("slugs", nargs="*")
     ap.add_argument("--no-report", action="store_true")
     ap.add_argument("--report-only", action="store_true")
+    ap.add_argument("--summary-only", action="store_true", help="rebuild only the issue summary")
     args = ap.parse_args()
     db.migrate()
     sources = [s for s in load_sources() if not args.slugs or s["slug"] in args.slugs]
+    if args.summary_only:
+        from .llm import client
+        from .redflags import issue_summary
+
+        client()  # sets up tracing
+        for src in sources:
+            summary = issue_summary(src["slug"])
+            db.rows(
+                "UPDATE documents SET summary = %s, company = coalesce(%s, company) WHERE id = %s RETURNING id",
+                [Jsonb(summary), _company(summary), src["slug"]],
+            )
+            print(f"{src['slug']}: {summary.get('business')}")
+        return
     for src in sources:
         if not args.report_only:
             index_document(src)

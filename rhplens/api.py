@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextvars
 import difflib
 import hashlib
 import json
@@ -164,8 +165,16 @@ def ask(body: AskBody, request: Request) -> StreamingResponse:
 
     def events():
         cost = 0.0
+        # Starlette runs each step of a sync generator in a fresh copy of the context, which would
+        # cut the model call off from its "ask" trace (and lose its cost). Run every step in one context.
+        ctx = contextvars.copy_context()
+        gen = answer_stream(body.question.strip(), body.doc_id)
         try:
-            for event in answer_stream(body.question.strip(), body.doc_id):
+            while True:
+                try:
+                    event = ctx.run(next, gen)
+                except StopIteration:
+                    break
                 if event["type"] == "done":
                     cost = event.get("cost_usd") or 0.0
                 yield f"data: {json.dumps(event, default=str)}\n\n"

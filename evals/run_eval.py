@@ -119,7 +119,7 @@ def answers(modes=("vector", "hybrid_rerank")) -> list[dict]:
             dataset=data,
             task=lambda it, mode=mode: answer(it["input"]["question"], it["input"]["doc_id"], mode=mode),
             scorers=[judge, citation_accuracy, grounded, refusal],
-            config={"retrieval": mode, "model": s.model, "top_k": s.top_k},
+            config={"retrieval": mode, "model": s.model, "effort": s.effort or "low", "top_k": s.top_k},
             dataset_name=f"rhp-qa-{len(data)}",
             concurrency=4,
         )

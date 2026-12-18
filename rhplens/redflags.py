@@ -138,7 +138,7 @@ SUMMARY_SCHEMA = {
     "type": "object",
     "properties": {
         "company": {"type": "string"},
-        "business": {"type": "string", "description": "What the company does, one sentence."},
+        "business": {"type": ["string", "null"], "description": "What the company does, in one plain sentence (products or services and customers). Null only if no passage says."},
         "sector": {"type": "string"},
         "price_band": {"type": ["string", "null"]},
         "total_offer_size": {"type": ["string", "null"]},
@@ -202,14 +202,14 @@ def area_report(doc_id: str, area: dict[str, Any]) -> dict[str, Any]:
 def issue_summary(doc_id: str) -> dict[str, Any]:
     with llmlens.span("issue_summary", kind="chain", input={"doc_id": doc_id}):
         area = {
-            "sections": ["Cover and Front Matter", "The Offer", "Offer Document Summary", "General Information", "Summary Financial Information"],
+            "sections": ["Cover and Front Matter", "Offer Document Summary", "The Offer", "General Information", "Summary Financial Information", "Our Business"],
             "queries": [
                 "price band and minimum bid lot equity shares",
                 "offer of equity shares fresh issue aggregating up to offer for sale",
                 "book running lead managers registrar to the offer",
                 "proposed to be listed on BSE and NSE",
                 "revenue from operations profit after tax net worth total borrowings",
-                "primary business of our company",
+                "overview of our business we are engaged in manufacture provide services",
             ],
         }
         passages = _gather(doc_id, area, per_query=4, limit=18)
