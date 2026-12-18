@@ -1,5 +1,7 @@
 # RHP Lens
 
+**Live demo:** https://rhp-lens.aniketkambli.site (a read-only snapshot; run it locally for the full app)
+
 Ask questions of an Indian IPO prospectus and get answers that cite the page they came from, plus a
 red-flag report on the things investors miss: litigation, related-party deals, customer concentration,
 where the IPO money goes, valuation against peers and governance.
