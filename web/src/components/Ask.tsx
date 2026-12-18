@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react'
-import { ask, type AnswerResult, type Doc, type Passage } from '../lib/api'
+import { ask, STATIC, type AnswerResult, type Doc, type Passage } from '../lib/api'
 import { SourceChip, type Target } from './Viewer'
 
 interface Turn {
@@ -111,6 +111,23 @@ export function Ask({ doc, open }: { doc: Doc; open: (t: Target) => void }) {
         ))}
       </div>
 
+      {STATIC ? (
+        <div className="mt-6 rounded border border-rule bg-sheet p-4 text-[14px]">
+          {doc.suggested.some((s) => !turns.some((t) => t.question === s)) && turns.length > 0 && (
+            <div className="mb-3 flex flex-wrap gap-2">
+              {doc.suggested.filter((s) => !turns.some((t) => t.question === s)).map((s) => (
+                <button key={s} disabled={busy} onClick={() => submit(s)} className="rounded border border-rule bg-paper px-3 py-1.5 text-left text-[14px] hover:border-ink disabled:opacity-40">
+                  {s}
+                </button>
+              ))}
+            </div>
+          )}
+          <p className="text-slate">
+            This online demo replays answers recorded from the live app (Claude Haiku 5.5, about $0.001 each). To ask your own questions,{' '}
+            <a href="https://github.com/aniketkambli/rhp-lens" className="text-ink underline">run it from GitHub</a>.
+          </p>
+        </div>
+      ) : (
       <form
         onSubmit={(e) => {
           e.preventDefault()
@@ -131,6 +148,7 @@ export function Ask({ doc, open }: { doc: Doc; open: (t: Target) => void }) {
           {busy ? 'Answering…' : 'Ask'}
         </button>
       </form>
+      )}
     </div>
   )
 }

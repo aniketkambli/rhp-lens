@@ -1,3 +1,4 @@
+import { STATIC } from './lib/api'
 import { Link, NavLink, Route, Routes } from 'react-router'
 import DocumentPage from './pages/DocumentPage'
 import Home from './pages/Home'
@@ -27,6 +28,7 @@ export default function App() {
       </Routes>
       <footer className="mx-auto max-w-[1320px] px-5 py-10 text-[13px] text-slate">
         Built by Aniket Kambli. Offer documents are public filings from sebi.gov.in. This is an analysis tool, not investment advice; check the RHP before you invest.
+        {STATIC && ' This online demo is a read-only snapshot of the app, taken on 18 December 2026.'}
       </footer>
     </div>
   )

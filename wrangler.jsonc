@@ -1,0 +1,13 @@
+// Cloudflare deploy config for the read-only online demo (scripts/deploy_static.sh).
+// Static files only: the web build plus JSON and page images exported from the API.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "rhp-lens",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./web/dist-static",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [{ "pattern": "rhp-lens.aniketkambli.site", "custom_domain": true }],
+  "workers_dev": true
+}

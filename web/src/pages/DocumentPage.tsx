@@ -55,7 +55,7 @@ export default function DocumentPage() {
           className={`fixed inset-0 z-30 bg-sheet lg:sticky lg:inset-auto lg:top-4 lg:z-auto lg:block lg:h-[calc(100vh-2rem)] lg:rounded lg:border lg:border-rule ${drawer ? 'block' : 'hidden'}`}
           aria-label="Prospectus page"
         >
-          <Viewer docId={doc.id} pages={doc.pages} target={target} onClose={() => setDrawer(false)} />
+          <Viewer docId={doc.id} pages={doc.pages} target={target} onClose={() => setDrawer(false)} sourceUrl={doc.source_url} />
         </aside>
       </div>
     </main>

@@ -91,8 +91,14 @@ export type AskEvent =
   | { type: 'done'; answer: AnswerResult; cost_usd: number }
   | { type: 'error'; message: string }
 
+/**
+ * The online demo is a static snapshot: the same pages, reading JSON files exported
+ * from the API (scripts/export_static.py) instead of calling a server.
+ */
+export const STATIC = import.meta.env.VITE_STATIC === '1'
+
 async function get<T>(path: string): Promise<T> {
-  const res = await fetch(`/api${path}`)
+  const res = await fetch(STATIC ? `/data${path}.json` : `/api${path}`)
   if (!res.ok) throw new Error(res.status === 404 ? 'Not found' : `Request failed (${res.status})`)
   return res.json() as Promise<T>
 }
@@ -101,7 +107,10 @@ export const api = {
   documents: () => get<DocListItem[]>('/documents'),
   document: (id: string) => get<Doc>(`/documents/${id}`),
   evals: () => get<EvalSummary>('/eval'),
-  pageUrl: (doc: string, page: number, chunk?: number) => `/api/documents/${doc}/pages/${page}.png${chunk ? `?chunk=${chunk}` : ''}`,
+  pageUrl: (doc: string, page: number, chunk?: number) =>
+    STATIC
+      ? `/data/pages/${doc}/${page}${chunk ? `-c${chunk}` : ''}.jpg`
+      : `/api/documents/${doc}/pages/${page}.png${chunk ? `?chunk=${chunk}` : ''}`,
 }
 
 export interface EvalSummary {
@@ -115,6 +124,10 @@ export interface EvalSummary {
 
 /** POST /api/ask and yield server-sent events as they arrive. */
 export async function* ask(docId: string, question: string, signal?: AbortSignal): AsyncGenerator<AskEvent> {
+  if (STATIC) {
+    yield* replay(docId, question, signal)
+    return
+  }
   const res = await fetch('/api/ask', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -139,4 +152,27 @@ export async function* ask(docId: string, question: string, signal?: AbortSignal
       if (raw.startsWith('data: ')) yield JSON.parse(raw.slice(6)) as AskEvent
     }
   }
+}
+
+interface Recorded {
+  passages: Passage[]
+  answer: AnswerResult
+  cost_usd: number
+}
+
+const recorded = new Map<string, Promise<Record<string, Recorded>>>()
+
+/** Static demo: replay an answer recorded from the live app (scripts/record_answers.py). */
+async function* replay(docId: string, question: string, signal?: AbortSignal): AsyncGenerator<AskEvent> {
+  if (!recorded.has(docId)) recorded.set(docId, fetch(`/data/answers/${docId}.json`).then((r) => (r.ok ? r.json() : {})))
+  const rec = (await recorded.get(docId)!)[question]
+  if (!rec) throw new Error('The online demo replays recorded answers to the suggested questions only.')
+  yield { type: 'sources', passages: rec.passages, trace_id: '' }
+  const words = rec.answer.answer.split(/(?<=\s)/)
+  for (let i = 0; i < words.length; i += 3) {
+    if (signal?.aborted) return
+    await new Promise((r) => setTimeout(r, 25))
+    yield { type: 'delta', text: words.slice(i, i + 3).join('') }
+  }
+  yield { type: 'done', answer: rec.answer, cost_usd: rec.cost_usd }
 }

@@ -7,3 +7,6 @@ web/dist/
 .DS_Store
 .pytest_cache/
 data/**/*.pdf
+site/
+web/dist-static/
+.wrangler/

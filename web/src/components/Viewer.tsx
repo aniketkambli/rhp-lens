@@ -8,13 +8,17 @@ export interface Target {
 }
 
 /** The prospectus page itself, with the cited passage highlighted. */
-export function Viewer({ docId, pages, target, onClose }: { docId: string; pages: number; target: Target | null; onClose?: () => void }) {
+export function Viewer({ docId, pages, target, onClose, sourceUrl }: { docId: string; pages: number; target: Target | null; onClose?: () => void; sourceUrl?: string }) {
   const [page, setPage] = useState(target?.page ?? 1)
   const [loaded, setLoaded] = useState(false)
+  const [missing, setMissing] = useState(false)
   useEffect(() => {
     if (target) setPage(target.page)
   }, [target])
-  useEffect(() => setLoaded(false), [page])
+  useEffect(() => {
+    setLoaded(false)
+    setMissing(false)
+  }, [page])
   const chunk = target && page >= target.page && page <= target.page + 1 ? target.chunk : undefined
   return (
     <div className="flex h-full flex-col">
@@ -34,13 +38,20 @@ export function Viewer({ docId, pages, target, onClose }: { docId: string; pages
           </p>
         ) : (
           <>
-            {!loaded && <div className="absolute inset-x-0 top-10 text-center text-[13px] text-slate">Rendering page {page}…</div>}
+            {missing && (
+              <p className="mx-auto max-w-[36ch] p-8 text-center text-[14px] leading-relaxed text-slate">
+                The online demo includes only the pages its answers and red flags cite, and the pages around them. Page {page} is in the{' '}
+                {sourceUrl ? <a href={sourceUrl} className="text-ink underline">full RHP on sebi.gov.in</a> : 'full RHP'}.
+              </p>
+            )}
+            {!loaded && !missing && <div className="absolute inset-x-0 top-10 text-center text-[13px] text-slate">Rendering page {page}…</div>}
             <img
               key={`${page}-${chunk}`}
               src={api.pageUrl(docId, page, chunk)}
               alt={`Page ${page} of the RHP`}
               onLoad={() => setLoaded(true)}
-              className={`mx-auto w-full max-w-[760px] bg-white shadow-[0_1px_3px_rgba(20,33,61,.18)] transition-opacity ${loaded ? 'opacity-100' : 'opacity-0'}`}
+              onError={() => setMissing(true)}
+              className={`mx-auto w-full max-w-[760px] bg-white shadow-[0_1px_3px_rgba(20,33,61,.18)] transition-opacity ${loaded ? 'opacity-100' : 'opacity-0'} ${missing ? 'hidden' : ''}`}
             />
           </>
         )}
