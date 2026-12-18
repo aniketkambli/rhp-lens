@@ -1,0 +1,17 @@
+# Local development: Postgres with pgvector. `docker compose up -d db`
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: rhp
+      POSTGRES_PASSWORD: rhp
+      POSTGRES_DB: rhp
+    ports: ["127.0.0.1:5435:5432"]
+    volumes: [rhp-db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rhp"]
+      interval: 2s
+      retries: 20
+
+volumes:
+  rhp-db:

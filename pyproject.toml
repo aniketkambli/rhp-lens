@@ -1,0 +1,30 @@
+[project]
+name = "rhp-lens"
+version = "0.1.0"
+description = "Cited Q&A and red-flag reports over Indian IPO offer documents (RHPs)"
+authors = [{ name = "Aniket Kambli" }]
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=2.22.0",
+    "fastapi>=0.168.3",
+    "fastembed>=0.10.0",
+    "llmlens>=0.1.0",
+    "pgvector>=0.5.1",
+    "psycopg[binary,pool]>=3.3.10",
+    "pydantic-settings>=2.16.4",
+    "pymupdf>=2.2",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[tool.uv.sources]
+llmlens = { path = "../llm-lens/sdk", editable = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "pytest>=9.2.0",
+]

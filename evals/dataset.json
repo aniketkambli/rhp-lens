@@ -1,0 +1,677 @@
+[
+  {
+    "id": "appl-containers-0",
+    "input": {
+      "doc_id": "appl-containers",
+      "question": "How many containers were in the company's order book as of the end of October 2026, and what was it worth?"
+    },
+    "expected": {
+      "answer": "5,074 containers worth about ₹23,576.25 lakhs (plus a lease order book of 2,200 containers).",
+      "section": "Objects of the Offer",
+      "pages": [
+        130,
+        130
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "appl-containers-1",
+    "input": {
+      "doc_id": "appl-containers",
+      "question": "Which listed peers set the highest and lowest industry P/E used to justify the offer price?"
+    },
+    "expected": {
+      "answer": "Highest 48.64 (Jupiter Wagons), lowest 40.94 (Kalyani Cast-Tech), average 44.79.",
+      "section": "Basis for Offer Price",
+      "pages": [
+        153,
+        153
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "appl-containers-2",
+    "input": {
+      "doc_id": "appl-containers",
+      "question": "Does the company run an employee stock option scheme?"
+    },
+    "expected": {
+      "answer": "No; it has no ESOP or ESPS and does not plan to allot shares to employees under one from the offer.",
+      "section": "Capital Structure",
+      "pages": [
+        116,
+        116
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "appl-containers-3",
+    "input": {
+      "doc_id": "appl-containers",
+      "question": "What is the background of the independent director Avani Mandaliya?"
+    },
+    "expected": {
+      "answer": "B.Com from Sangai International University, over 12 years of experience, previously an accounts assistant and senior assistant at Bhayani firms; runs Avani Consultancy.",
+      "section": "Our Management",
+      "pages": [
+        329,
+        329
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "encube-ethicals-4",
+    "input": {
+      "doc_id": "encube-ethicals",
+      "question": "Is any US authority investigating the company's subsidiary, and over what?"
+    },
+    "expected": {
+      "answer": "Yes; the US Department of Justice is investigating whether Encube Ethicals Inc caused false Medicare claims by shipping Diclofenac Sodium Gel 1% with prescription-only labelling after switching to OTC.",
+      "section": "Outstanding Litigation and Material Developments",
+      "pages": [
+        469,
+        470
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "encube-ethicals-5",
+    "input": {
+      "doc_id": "encube-ethicals",
+      "question": "How much did the company pay its promoter and his family in licence fees for property, and for which years?"
+    },
+    "expected": {
+      "answer": "₹29 million in Fiscal 2026 and ₹39 million in Fiscal 2025, to Mehul Shah and Niti Shah under leave and licence agreements.",
+      "section": "Our Management",
+      "pages": [
+        321,
+        321
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "encube-ethicals-6",
+    "input": {
+      "doc_id": "encube-ethicals",
+      "question": "How big is the global topical CDMO market and how fast is it expected to grow?"
+    },
+    "expected": {
+      "answer": "US$5 billion in Fiscal 2026, expected to reach US$8 billion by Fiscal 2031 at an 8% CAGR versus 5.95% for CDMOs overall.",
+      "section": "Our Business",
+      "pages": [
+        249,
+        249
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "encube-ethicals-7",
+    "input": {
+      "doc_id": "encube-ethicals",
+      "question": "Who is the founder and chairman, and has control of the company changed recently?"
+    },
+    "expected": {
+      "answer": "Mehul Madhusudan Shah, aged 60; there has been no change in control in the last five years.",
+      "section": "Our Promoters and Promoter Group",
+      "pages": [
+        322,
+        322
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "hotel-polo-towers-8",
+    "input": {
+      "doc_id": "hotel-polo-towers",
+      "question": "How many tax cases are pending against the company and its subsidiaries, and for how much?"
+    },
+    "expected": {
+      "answer": "Company: 6 cases worth ₹78.92 million; subsidiaries: 17 cases worth ₹44.63 million.",
+      "section": "Outstanding Litigation and Material Developments",
+      "pages": [
+        492,
+        492
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "hotel-polo-towers-9",
+    "input": {
+      "doc_id": "hotel-polo-towers",
+      "question": "What restaurants did the company open at Polo Central Mall in Agartala?"
+    },
+    "expected": {
+      "answer": "Horn OK Please (truck-art casual dining) and Yellow Cab Café, both opened on June 20, 2026.",
+      "section": "Our Business",
+      "pages": [
+        273,
+        274
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "hotel-polo-towers-10",
+    "input": {
+      "doc_id": "hotel-polo-towers",
+      "question": "Who chairs the Nomination and Remuneration Committee and when was it formed?"
+    },
+    "expected": {
+      "answer": "Saloni Jhunjhunwalla, an independent director; it was formed on September 15, 2025.",
+      "section": "Our Management",
+      "pages": [
+        317,
+        318
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "hotel-polo-towers-11",
+    "input": {
+      "doc_id": "hotel-polo-towers",
+      "question": "Which projects does the cost estimate for electrification, fire detection and MEP works relate to?"
+    },
+    "expected": {
+      "answer": "The Lakeside Resort Project and the Dimapur Project; the listed works total ₹165.42 million, excluding GST.",
+      "section": "Objects of the Offer",
+      "pages": [
+        140,
+        140
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "krishna-buildspace-12",
+    "input": {
+      "doc_id": "krishna-buildspace",
+      "question": "Why does the company need extra working capital beyond business growth?"
+    },
+    "expected": {
+      "answer": "It plans to cut trade payable days from 84 in Fiscal 2026 to 30, which needs about 29 more days of purchases funded.",
+      "section": "Objects of the Offer",
+      "pages": [
+        152,
+        153
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "krishna-buildspace-13",
+    "input": {
+      "doc_id": "krishna-buildspace",
+      "question": "Who are the largest shareholders before the offer and how much do they hold?"
+    },
+    "expected": {
+      "answer": "Six promoters hold about 15.6-15.9% each (e.g. Harsukhbhai Bhanderi 4,833,343 shares, 15.87%); seven holders total 98.99%.",
+      "section": "Capital Structure",
+      "pages": [
+        140,
+        141
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "krishna-buildspace-14",
+    "input": {
+      "doc_id": "krishna-buildspace",
+      "question": "Which approvals has the company still not applied for at its project sites?"
+    },
+    "expected": {
+      "answer": "Contract labour licences, fire NOCs, pollution board consents for STPs and building workers registrations at sites such as Jorhat, Jagudan, Etawah and Jagraon.",
+      "section": "Outstanding Litigation and Material Developments",
+      "pages": [
+        508,
+        508
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "krishna-buildspace-15",
+    "input": {
+      "doc_id": "krishna-buildspace",
+      "question": "Did the senior purchase manager ever leave the company?"
+    },
+    "expected": {
+      "answer": "Yes; Darshan Prajapati resigned on May 8, 2026 and rejoined on August 1, 2026.",
+      "section": "Our Management",
+      "pages": [
+        339,
+        340
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "sagar-defence-engineering-16",
+    "input": {
+      "doc_id": "sagar-defence-engineering",
+      "question": "Has the company ever defaulted on its borrowings?"
+    },
+    "expected": {
+      "answer": "No defaults on borrowings, bank guarantees or leases in the six months to September 30, 2026 and Fiscals 2024-2026.",
+      "section": "Risk Factors",
+      "pages": [
+        49,
+        49
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "sagar-defence-engineering-17",
+    "input": {
+      "doc_id": "sagar-defence-engineering",
+      "question": "Who sits on the Corporate Social Responsibility committee?"
+    },
+    "expected": {
+      "answer": "Manoj Agrawal (chair), Ajendra Bahadur Singh and Tessy Thomas; constituted July 6, 2026.",
+      "section": "Our Management",
+      "pages": [
+        305,
+        305
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "sagar-defence-engineering-18",
+    "input": {
+      "doc_id": "sagar-defence-engineering",
+      "question": "What is the pre-IPO placement money going to be used for?"
+    },
+    "expected": {
+      "answer": "General corporate purposes; the placement did not exceed 20% of the fresh issue.",
+      "section": "Capital Structure",
+      "pages": [
+        86,
+        86
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "sagar-defence-engineering-19",
+    "input": {
+      "doc_id": "sagar-defence-engineering",
+      "question": "How old is promoter Saurabh Patil and what is his role?"
+    },
+    "expected": {
+      "answer": "31 years old; chief technical officer (electronics).",
+      "section": "Our Promoters and Promoter Group",
+      "pages": [
+        311,
+        312
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "swara-baby-products-20",
+    "input": {
+      "doc_id": "swara-baby-products",
+      "question": "Does the company have listed peers to compare valuation with?"
+    },
+    "expected": {
+      "answer": "No; it states there are no listed peers.",
+      "section": "Basis for Offer Price",
+      "pages": [
+        176,
+        176
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "swara-baby-products-21",
+    "input": {
+      "doc_id": "swara-baby-products",
+      "question": "Is part of the IPO money going to acquisitions that are not yet identified?"
+    },
+    "expected": {
+      "answer": "Yes; one object is funding inorganic growth through unidentified acquisitions and other strategic initiatives, plus general corporate purposes.",
+      "section": "Objects of the Offer",
+      "pages": [
+        167,
+        167
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "swara-baby-products-22",
+    "input": {
+      "doc_id": "swara-baby-products",
+      "question": "Where are the company's production lines concentrated?"
+    },
+    "expected": {
+      "answer": "In central India, serving northern, western and southern markets.",
+      "section": "Our Business",
+      "pages": [
+        277,
+        277
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "tmc-transformers-india-23",
+    "input": {
+      "doc_id": "tmc-transformers-india",
+      "question": "How much of the IPO money goes to plant and machinery at the new facility?"
+    },
+    "expected": {
+      "answer": "₹1,504.47 million including taxes (₹1,296.00 million excluding taxes).",
+      "section": "Objects of the Offer",
+      "pages": [
+        139,
+        140
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "tmc-transformers-india-24",
+    "input": {
+      "doc_id": "tmc-transformers-india",
+      "question": "What share of the company does the main promoter own before the issue?"
+    },
+    "expected": {
+      "answer": "Hriday Narayan R Shukla holds 60,371,838 shares, 85.20%; promoter and group together 93.94%.",
+      "section": "Capital Structure",
+      "pages": [
+        126,
+        126
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "tmc-transformers-india-25",
+    "input": {
+      "doc_id": "tmc-transformers-india",
+      "question": "Which design tools does the company use for transformer engineering?"
+    },
+    "expected": {
+      "answer": "2D and 3D modelling tools such as CAD and Solid Edge, with simulation-led validation.",
+      "section": "Our Business",
+      "pages": [
+        299,
+        299
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "tmc-transformers-india-26",
+    "input": {
+      "doc_id": "tmc-transformers-india",
+      "question": "When did the board adopt the materiality policy for disclosing litigation?"
+    },
+    "expected": {
+      "answer": "By a resolution dated June 30, 2026.",
+      "section": "Outstanding Litigation and Material Developments",
+      "pages": [
+        436,
+        436
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "travelstack-tech-27",
+    "input": {
+      "doc_id": "travelstack-tech",
+      "question": "What did the competition regulator decide in the case involving MakeMyTrip-Go and OYO?"
+    },
+    "expected": {
+      "answer": "The CCI held them guilty of anti-competitive practices on October 19, 2022 and imposed penalties; their appeals before NCLAT are pending.",
+      "section": "Outstanding Litigation and Material Developments",
+      "pages": [
+        385,
+        385
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "travelstack-tech-28",
+    "input": {
+      "doc_id": "travelstack-tech",
+      "question": "How much of the net proceeds will fund working capital in each of the next three years?"
+    },
+    "expected": {
+      "answer": "₹400 million in FY2027, ₹500 million in FY2028 and ₹180 million in FY2029.",
+      "section": "Objects of the Offer",
+      "pages": [
+        153,
+        153
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "travelstack-tech-29",
+    "input": {
+      "doc_id": "travelstack-tech",
+      "question": "How are hotels vetted before joining the FabHotels and Via brands?"
+    },
+    "expected": {
+      "answer": "Onboarding audits on linen, infrastructure, mattresses, paintwork, power backup and more, with follow-up audits; properties across 80+ cities.",
+      "section": "Our Business",
+      "pages": [
+        246,
+        247
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "travelstack-tech-30",
+    "input": {
+      "doc_id": "travelstack-tech",
+      "question": "Which investor converted the most Series A CCPS into equity shares?"
+    },
+    "expected": {
+      "answer": "Accel India IV (Mauritius): 1,683,220 Series A CCPS into 6,732,880 equity shares.",
+      "section": "Capital Structure",
+      "pages": [
+        139,
+        140
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "veritas-finance-31",
+    "input": {
+      "doc_id": "veritas-finance",
+      "question": "How much of the loan book is exposed to real estate?"
+    },
+    "expected": {
+      "answer": "83.73% of loans (AUM) as of September 30, 2026 are secured by residential property mortgages.",
+      "section": "Risk Factors",
+      "pages": [
+        57,
+        58
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "veritas-finance-32",
+    "input": {
+      "doc_id": "veritas-finance",
+      "question": "How many criminal complaints has the company filed against borrowers, and for what amount?"
+    },
+    "expected": {
+      "answer": "9,570 applications (1,623 under the PSS Act, 4,339 under the NI Act, 3,608 under IPC/BNS) involving about ₹81.43 million.",
+      "section": "Outstanding Litigation and Material Developments",
+      "pages": [
+        476,
+        476
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "veritas-finance-33",
+    "input": {
+      "doc_id": "veritas-finance",
+      "question": "Who are the company's main listed competitors in MSME lending?"
+    },
+    "expected": {
+      "answer": "Five-Star Business Finance and SBFC Finance.",
+      "section": "Our Business",
+      "pages": [
+        243,
+        243
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "veritas-finance-34",
+    "input": {
+      "doc_id": "veritas-finance",
+      "question": "Is any family member of the CEO selling shares in the offer?"
+    },
+    "expected": {
+      "answer": "Yes; Vidya Arulmany, spouse of MD and CEO D. Arulmany, is a selling shareholder.",
+      "section": "The Offer",
+      "pages": [
+        64,
+        64
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "veritas-finance-35",
+    "input": {
+      "doc_id": "veritas-finance",
+      "question": "What was Prakash Rayen's job before joining the company?"
+    },
+    "expected": {
+      "answer": "Chief Technology Officer at Aptus Value Housing Finance; earlier at Cholamandalam DBS Finance.",
+      "section": "Our Management",
+      "pages": [
+        276,
+        276
+      ],
+      "answerable": true
+    }
+  },
+  {
+    "id": "appl-containers-unanswerable",
+    "input": {
+      "doc_id": "appl-containers",
+      "question": "What price did the shares list at on the first day of trading?"
+    },
+    "expected": {
+      "answer": "The RHP does not contain this information.",
+      "answerable": false
+    }
+  },
+  {
+    "id": "encube-ethicals-unanswerable",
+    "input": {
+      "doc_id": "encube-ethicals",
+      "question": "How many times was the retail portion subscribed?"
+    },
+    "expected": {
+      "answer": "The RHP does not contain this information.",
+      "answerable": false
+    }
+  },
+  {
+    "id": "hotel-polo-towers-unanswerable",
+    "input": {
+      "doc_id": "hotel-polo-towers",
+      "question": "What is the grey market premium for this IPO?"
+    },
+    "expected": {
+      "answer": "The RHP does not contain this information.",
+      "answerable": false
+    }
+  },
+  {
+    "id": "krishna-buildspace-unanswerable",
+    "input": {
+      "doc_id": "krishna-buildspace",
+      "question": "What did the company report for the quarter ending March 2027?"
+    },
+    "expected": {
+      "answer": "The RHP does not contain this information.",
+      "answerable": false
+    }
+  },
+  {
+    "id": "sagar-defence-engineering-unanswerable",
+    "input": {
+      "doc_id": "sagar-defence-engineering",
+      "question": "What price did the shares list at on the first day of trading?"
+    },
+    "expected": {
+      "answer": "The RHP does not contain this information.",
+      "answerable": false
+    }
+  },
+  {
+    "id": "swara-baby-products-unanswerable",
+    "input": {
+      "doc_id": "swara-baby-products",
+      "question": "How many times was the retail portion subscribed?"
+    },
+    "expected": {
+      "answer": "The RHP does not contain this information.",
+      "answerable": false
+    }
+  },
+  {
+    "id": "tmc-transformers-india-unanswerable",
+    "input": {
+      "doc_id": "tmc-transformers-india",
+      "question": "What is the grey market premium for this IPO?"
+    },
+    "expected": {
+      "answer": "The RHP does not contain this information.",
+      "answerable": false
+    }
+  },
+  {
+    "id": "travelstack-tech-unanswerable",
+    "input": {
+      "doc_id": "travelstack-tech",
+      "question": "What did the company report for the quarter ending March 2027?"
+    },
+    "expected": {
+      "answer": "The RHP does not contain this information.",
+      "answerable": false
+    }
+  },
+  {
+    "id": "veritas-finance-unanswerable",
+    "input": {
+      "doc_id": "veritas-finance",
+      "question": "What price did the shares list at on the first day of trading?"
+    },
+    "expected": {
+      "answer": "The RHP does not contain this information.",
+      "answerable": false
+    }
+  }
+]

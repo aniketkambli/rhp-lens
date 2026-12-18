@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "IBM Plex Serif", ui-serif, Georgia, serif;
+  --color-paper: #f6f7f9;
+  --color-sheet: #ffffff;
+  --color-ink: #14213d;
+  --color-ink-2: #3d4a63;
+  --color-slate: #5b6470;
+  --color-rule: #dcdfe4;
+  --color-herring: #c8102e;
+  --color-amber: #a86410;
+  --color-marker: #ffe45c;
+  --color-marker-soft: #fff6c2;
+}
+
+html, body, #root { min-height: 100%; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; border-radius: 3px; }
+.tabular { font-variant-numeric: tabular-nums; }
+.mark { background: linear-gradient(transparent 12%, var(--color-marker) 12%, var(--color-marker) 88%, transparent 88%); }
+@media (prefers-reduced-motion: no-preference) {
+  .caret::after { content: ""; display: inline-block; width: 0.5ch; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--color-ink); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+}

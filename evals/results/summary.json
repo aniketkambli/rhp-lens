@@ -1,0 +1,57 @@
+{
+  "retrieval": [
+    {
+      "mode": "bm25",
+      "label": "Keyword search only (BM25-style)",
+      "recall_at_1": 0.3333,
+      "recall_at_5": 0.6667,
+      "recall_at_8": 0.7778,
+      "mrr": 0.4604,
+      "p50_ms": 9.0,
+      "n": 36
+    },
+    {
+      "mode": "vector",
+      "label": "Embedding search only",
+      "recall_at_1": 0.5,
+      "recall_at_5": 0.8611,
+      "recall_at_8": 0.8889,
+      "mrr": 0.6306,
+      "p50_ms": 13.8,
+      "n": 36
+    },
+    {
+      "mode": "hybrid",
+      "label": "Hybrid (keyword + embedding, RRF)",
+      "recall_at_1": 0.4444,
+      "recall_at_5": 0.8056,
+      "recall_at_8": 0.8056,
+      "mrr": 0.5806,
+      "p50_ms": 28.1,
+      "n": 36
+    },
+    {
+      "mode": "hybrid_rerank",
+      "label": "Hybrid + cross-encoder rerank",
+      "recall_at_1": 0.5833,
+      "recall_at_5": 0.8333,
+      "recall_at_8": 0.8611,
+      "mrr": 0.6921,
+      "p50_ms": 1109.2,
+      "n": 36
+    }
+  ],
+  "generated_at": "2026-12-18",
+  "dataset": {
+    "questions": 45,
+    "documents": 9,
+    "unanswerable": 9,
+    "description": "45 questions over 9 RHPs filed with SEBI in Nov-Dec 2026. Each answerable question was written by hand from one randomly sampled passage in the chapters investors read most (paraphrased so it does not reuse the passage's wording; tables of bare numbers and boilerplate skipped). Each document also has one question no RHP can answer, such as the listing-day price."
+  },
+  "notes": [
+    "A retrieval hit means a retrieved passage overlaps the pages of the passage the question was written from.",
+    "Questions come from single passages, which favours keyword search a little; questions that need several chapters are not covered.",
+    "Retrieval and reranking run locally on the CPU; cost is Claude tokens only.",
+    "The keyword ranking function (ts_rank with length normalisation) was picked by comparing Postgres's options on this same set, so the keyword row is slightly optimistic."
+  ]
+}
