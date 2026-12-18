@@ -23,6 +23,19 @@ def client() -> llmlens.anthropic.TracedAnthropic:
     return llmlens.wrap_anthropic(anthropic.Anthropic())
 
 
+# Server-side refusal fallbacks exist only for these models; Haiku and older models reject the option.
+_FALLBACK_MODELS = ("claude-fable-5-2", "claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5")
+
+
+def _model_kwargs(effort: str) -> tuple[dict[str, Any], str]:
+    """Model, effort (RHP_EFFORT overrides every call when set) and fallbacks where supported."""
+    s = settings()
+    kw: dict[str, Any] = {"model": s.model}
+    if s.model in _FALLBACK_MODELS:
+        kw.update(betas=[FALLBACK_BETA], fallbacks="default")
+    return kw, (s.effort or effort)
+
+
 class ModelRefused(RuntimeError):
     pass
 
@@ -35,11 +48,10 @@ def structured(
     max_tokens: int = 16000,
 ) -> dict[str, Any]:
     """One request whose reply is JSON that matches `schema` (structured outputs)."""
+    kw, effort = _model_kwargs(effort)
     response = client().beta.messages.create(
-        model=settings().model,
+        **kw,
         max_tokens=max_tokens,
-        betas=[FALLBACK_BETA],
-        fallbacks="default",
         system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
         output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}},
         messages=[{"role": "user", "content": user}],
@@ -54,11 +66,10 @@ def structured(
 
 def stream_text(system: str, user: str, effort: str = "low", max_tokens: int = 8000):
     """Context manager over a streaming reply; iterate `.text_stream`, then `.get_final_message()`."""
+    kw, effort = _model_kwargs(effort)
     return client().beta.messages.stream(
-        model=settings().model,
+        **kw,
         max_tokens=max_tokens,
-        betas=[FALLBACK_BETA],
-        fallbacks="default",
         system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
         output_config={"effort": effort},
         messages=[{"role": "user", "content": user}],

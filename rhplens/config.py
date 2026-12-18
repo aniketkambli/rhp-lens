@@ -15,6 +15,8 @@ class Settings(BaseSettings):
 
     # Claude model for answers and reports; the eval judge uses judge_model (defaults to the same)
     model: str = "claude-opus-5-5"
+    # one effort level for every call (low/medium/high); unset keeps each call's own level
+    effort: str | None = None
     judge_model: str | None = None
     embed_model: str = "BAAI/bge-small-en-v1.5"
     rerank_model: str = "Xenova/ms-marco-MiniLM-L-6-v2"
