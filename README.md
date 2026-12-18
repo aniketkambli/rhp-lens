@@ -8,6 +8,10 @@ A Red Herring Prospectus (RHP) is the 500–600 page document a company files wi
 Almost nobody reads it. RHP Lens indexes it by chapter, retrieves the right passages for a question and
 has Claude answer only from them, with a check that every sentence is backed by a citation.
 
+![A red flag with its source page highlighted](docs/red-flags.jpg)
+
+![A streamed answer with page citations](docs/ask.jpg)
+
 ## How it works
 
 1. **Parse by chapter.** SEBI prescribes the chapters an RHP must have, in order. The parser finds the
