@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { useParams, useSearchParams } from 'react-router'
 import { Ask } from '../components/Ask'
-import { FinancialsTab } from '../components/Financials'
+import { crore, FinancialsTab } from '../components/Financials'
 import { CountStrip, Severity } from '../components/Severity'
 import { SourceChip, Viewer, type Target } from '../components/Viewer'
-import { api, type Doc } from '../lib/api'
+import { api, type Doc, type Financials } from '../lib/api'
 import { useFetch } from '../lib/useFetch'
 
 type Tab = 'flags' | 'financials' | 'ask' | 'contents'
@@ -67,8 +67,24 @@ export default function DocumentPage() {
   )
 }
 
+/** Latest full-year figures from the financial tables (read without AI), when the table reader found them. */
+function tableFacts(fin: Financials | undefined) {
+  const m = fin?.available ? fin.metrics : undefined
+  if (!m) return null
+  const pick = (key: 'revenue' | 'total_income' | 'profit' | 'equity', label: string) => {
+    const metric = m[key]
+    const p = metric?.points.filter((x) => x.fiscal_year && x.crore != null).sort((a, b) => b.period.localeCompare(a.period))[0]
+    return metric && p ? { label: `${label}, ${p.period}`, value: crore(p.crore), page: metric.page } : null
+  }
+  const facts = [pick('revenue', 'Revenue') ?? pick('total_income', 'Total income'), pick('profit', 'Profit after tax'), pick('equity', 'Net worth')]
+  const found = facts.filter((f): f is NonNullable<typeof f> => f !== null)
+  return found.length ? found : null
+}
+
 function Header({ doc, open }: { doc: Doc; open: (t: Target) => void }) {
   const s = doc.summary
+  const { data: fin } = useFetch(() => api.financials(doc.id), [doc.id])
+  const fromTables = tableFacts(fin ?? undefined)
   const facts: [string, string | null | undefined][] = [
     ['Price band', s?.price_band],
     ['Total offer', s?.total_offer_size],
@@ -89,12 +105,22 @@ function Header({ doc, open }: { doc: Doc; open: (t: Target) => void }) {
             <dd className="tabular text-[15px] font-medium">{value ?? <span className="font-normal text-slate">Not stated</span>}</dd>
           </div>
         ))}
-        {s?.key_financials.map((f) => (
-          <div key={f.label}>
-            <dt className="text-[13px] text-slate">{f.label}, {f.period}</dt>
-            <dd className="tabular text-[15px] font-medium">{f.value}</dd>
-          </div>
-        ))}
+        {fromTables
+          ? fromTables.map((f) => (
+              <div key={f.label}>
+                <dt className="text-[13px] text-slate">{f.label}</dt>
+                <dd className="tabular flex items-baseline gap-2 text-[15px] font-medium">
+                  {f.value}
+                  <SourceChip page={f.page} section="Summary of financial information" onOpen={() => open({ page: f.page, label: 'Summary of financial information' })} />
+                </dd>
+              </div>
+            ))
+          : s?.key_financials.map((f) => (
+              <div key={f.label}>
+                <dt className="text-[13px] text-slate">{f.label}, {f.period}</dt>
+                <dd className="tabular text-[15px] font-medium">{f.value}</dd>
+              </div>
+            ))}
       </dl>}
       <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-slate">
         <span>{doc.pages} pages, {doc.chunks.toLocaleString()} indexed passages</span>

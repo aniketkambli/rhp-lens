@@ -12,11 +12,34 @@ A Red Herring Prospectus (RHP) is the 500–600 page document a company files wi
 Almost nobody reads it. RHP Lens indexes it by chapter, retrieves the right passages for a question and
 has Claude answer only from them, with a check that every sentence is backed by a citation.
 
-![A red flag with its source page highlighted](docs/red-flags.jpg)
+![Tour: red flags with their source page, a cited answer, financial charts, the comparison table](docs/demo.gif)
 
-![A streamed answer with page citations](docs/ask.jpg)
+**In numbers** (details under [Evaluation](#evaluation)):
+
+- 9 real RHPs filed with SEBI (492 to 623 pages each), 16,521 passages indexed locally.
+- Retrieval: the right passage is in the top 8 for 86% of 36 hand-written questions (MRR 0.69).
+- Answers: 94% judged correct, 86% cite the source page, 100% of unanswerable questions declined,
+  at $0.0007 and 4.7 s per answer with Claude Haiku 5.5.
+- Financial figures for 7 of 9 RHPs read from the tables with no AI, which caught one model error.
+
+```mermaid
+flowchart LR
+    pdf["RHP PDF<br/>500-600 pages"] --> parse["Split by SEBI chapter<br/>~1,400-char chunks"]
+    parse --> pg[("Postgres<br/>pgvector + full text")]
+    parse --> fin["Financial tables<br/>PyMuPDF, no AI"]
+    q["Question"] --> hyb["Keyword + vector search<br/>RRF fusion"]
+    pg --> hyb
+    hyb --> rr["Local cross-encoder<br/>rerank top 40"]
+    rr --> claude["Claude<br/>cites passages as [n]"]
+    claude --> check["Citation check<br/>grounded or not"]
+    check --> ui["Answer with page links<br/>and highlighted page"]
+    pg --> flags["Red-flag report<br/>7 areas, structured output"]
+    claude -. "every call traced" .-> lens["llm-lens"]
+```
 
 ## How it works
+
+![A red flag with its source page highlighted](docs/red-flags.jpg)
 
 1. **Parse by chapter.** SEBI prescribes the chapters an RHP must have, in order. The parser finds the
    chapter headings (including forms like "SECTION II: RISK FACTORS"), then keeps the longest run of
@@ -42,6 +65,8 @@ has Claude answer only from them, with a check that every sentence is backed by 
    Where the two methods overlap, the table figures match the headline figures Claude extracted for
    the issue summary, with one exception: for Hotel Polo Towers Claude read the quarter's total income
    as ₹9,085 million, while the table says ₹404 million (which its stated profit and margin confirm).
+   So the page header shows the table figures, each linked to its page, wherever they exist, and the
+   model's figures only for the two RHPs without tables.
 7. **Compare page.** All IPOs side by side: latest fiscal year revenue, growth, profit, margin and
    equity from the tables, next to each one's red-flag counts, sortable by any column.
 
@@ -150,6 +175,17 @@ reranking models are downloaded at build time; the build needs the llm-lens SDK 
 | `evals/` | Dataset, retrieval and answer evals; `check.py` ties saved runs to the prompt |
 | `.github/workflows/ci.yml` | Tests, the prompt check, the eval gate and the web build |
 | `web/` | React front end |
+
+## What I'd do next
+
+- **Questions that span chapters.** The eval set has one source passage per question; real investor
+  questions ("is the valuation justified by growth?") need several chapters. A multi-hop set would show
+  whether retrieval should become an agent that searches more than once.
+- **Peer valuation from market data.** The RHP lists its chosen peers; checking their P/E against live
+  market prices would flag a cherry-picked comparison.
+- **OCR for scanned RHPs**, which are left out today.
+- **Bigger model, same eval.** The eval and the CI gate are in place, so trying Sonnet or Opus is a
+  setting plus one run, judged on the same 45 questions.
 
 ## Limits
 
