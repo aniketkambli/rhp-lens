@@ -1,5 +1,6 @@
 import { STATIC } from './lib/api'
 import { Link, NavLink, Route, Routes } from 'react-router'
+import Compare from './pages/Compare'
 import DocumentPage from './pages/DocumentPage'
 import Home from './pages/Home'
 import Method from './pages/Method'
@@ -16,6 +17,7 @@ export default function App() {
           </Link>
           <nav className="flex gap-4 whitespace-nowrap sm:gap-5">
             <NavLink end to="/" className={nav}>IPOs</NavLink>
+            <NavLink to="/compare" className={nav}>Compare</NavLink>
             <NavLink to="/method" className={nav}>How it works</NavLink>
           </nav>
           <a href="https://github.com/aniketkambli/rhp-lens" className="ml-auto hidden text-[14px] text-slate hover:text-ink sm:block">Source code</a>
@@ -24,6 +26,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/ipo/:id" element={<DocumentPage />} />
+        <Route path="/compare" element={<Compare />} />
         <Route path="/method" element={<Method />} />
       </Routes>
       <footer className="mx-auto max-w-[1320px] px-5 py-10 text-[13px] text-slate">

@@ -55,6 +55,7 @@ def main() -> None:
     docs = json.loads(fetch(args.base, "/api/documents"))
     save_json("documents", docs)
     save_json("eval", json.loads(fetch(args.base, "/api/eval")))
+    save_json("compare", json.loads(fetch(args.base, "/api/compare")))
 
     jobs: list[tuple[str, str]] = []  # (url path, output file)
     for d in docs:
@@ -64,11 +65,14 @@ def main() -> None:
         answers = json.loads(answers_file.read_text()) if answers_file.exists() else {}
         save_json(f"answers/{d['id']}", answers)
 
+        fin = json.loads(fetch(args.base, f"/api/documents/{d['id']}/financials"))
+        save_json(f"documents/{d['id']}/financials", fin)
+
         refs: set[tuple[int, int, int]] = set()
         cited([doc["summary"], doc["report"], answers], refs)
         # The viewer highlights a passage on its first page and the page after it.
         highlighted = {(p, c) for p, end, c in refs} | {(p + 1, c) for p, end, c in refs if end > p}
-        plain = {1} | {s["start_page"] for s in doc["sections"]}
+        plain = {1} | {s["start_page"] for s in doc["sections"]} | set(fin.get("section_pages", []))
         for p, end, _ in refs:
             plain |= set(range(p - CONTEXT, end + CONTEXT + 1))
         plain = {p for p in plain if 1 <= p <= doc["pages"]}

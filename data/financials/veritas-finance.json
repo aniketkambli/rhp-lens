@@ -1,0 +1,112 @@
+{
+  "doc_id": "veritas-finance",
+  "section_pages": [
+    76,
+    77,
+    78,
+    79
+  ],
+  "metrics": {
+    "total_income": {
+      "name": "Total income",
+      "label_in_rhp": "Total income",
+      "page": 78,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Sep 2026",
+          "fiscal_year": false,
+          "crore": 1094.86
+        },
+        {
+          "period": "Sep 2025",
+          "fiscal_year": false,
+          "crore": 870.7
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 1848.6
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 1557.4
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": 1117.49
+        }
+      ]
+    },
+    "profit": {
+      "name": "Profit after tax",
+      "label_in_rhp": "Profit for the period/year",
+      "page": 78,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Sep 2026",
+          "fiscal_year": false,
+          "crore": 209.18
+        },
+        {
+          "period": "Sep 2025",
+          "fiscal_year": false,
+          "crore": 129.31
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 330.39
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 295.11
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": 245.05
+        }
+      ]
+    },
+    "equity": {
+      "name": "Total equity",
+      "label_in_rhp": "Total equity",
+      "page": 77,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Sep 2026",
+          "fiscal_year": false,
+          "crore": 3336.71
+        },
+        {
+          "period": "Sep 2025",
+          "fiscal_year": false,
+          "crore": 2921.15
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 3126.88
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 2783.18
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": 2329.55
+        }
+      ]
+    }
+  },
+  "rejected": {},
+  "method": "PyMuPDF table extraction from the Summary of Restated Financial Information; no model calls"
+}

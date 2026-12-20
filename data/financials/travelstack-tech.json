@@ -1,0 +1,125 @@
+{
+  "doc_id": "travelstack-tech",
+  "section_pages": [
+    75,
+    76,
+    78,
+    79
+  ],
+  "metrics": {
+    "revenue": {
+      "name": "Revenue from operations",
+      "label_in_rhp": "Revenue from operations",
+      "page": 78,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Jun 2026",
+          "fiscal_year": false,
+          "crore": 233.35
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 968.12
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 716.35
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": 547.77
+        }
+      ]
+    },
+    "total_income": {
+      "name": "Total income",
+      "label_in_rhp": "Total income (I)",
+      "page": 78,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Jun 2026",
+          "fiscal_year": false,
+          "crore": 236.07
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 975.07
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 725.22
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": 559.08
+        }
+      ]
+    },
+    "profit": {
+      "name": "Profit after tax",
+      "label_in_rhp": "Restated Profit / (loss) for the year/ period (V+VI)",
+      "page": 78,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Jun 2026",
+          "fiscal_year": false,
+          "crore": 2.97
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 43.16
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": -6.27
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": -114.07
+        }
+      ]
+    },
+    "equity": {
+      "name": "Total equity",
+      "label_in_rhp": "Total equity (C)",
+      "page": 76,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Jun 2026",
+          "fiscal_year": false,
+          "crore": 198.23
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 193.45
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 130.74
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": -572.81
+        }
+      ]
+    }
+  },
+  "rejected": {},
+  "method": "PyMuPDF table extraction from the Summary of Restated Financial Information; no model calls"
+}

@@ -1,0 +1,145 @@
+{
+  "doc_id": "encube-ethicals",
+  "section_pages": [
+    92,
+    93,
+    94,
+    95
+  ],
+  "metrics": {
+    "revenue": {
+      "name": "Revenue from operations",
+      "label_in_rhp": "Revenue from operations",
+      "page": 94,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Sep 2026",
+          "fiscal_year": false,
+          "crore": 1064.5
+        },
+        {
+          "period": "Sep 2025",
+          "fiscal_year": false,
+          "crore": 851.9
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 1848.7
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 1344.8
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": 1085.9
+        }
+      ]
+    },
+    "total_income": {
+      "name": "Total income",
+      "label_in_rhp": "Total income",
+      "page": 94,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Sep 2026",
+          "fiscal_year": false,
+          "crore": 1091.9
+        },
+        {
+          "period": "Sep 2025",
+          "fiscal_year": false,
+          "crore": 884.9
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 1911.8
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 1369.0
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": 1098.2
+        }
+      ]
+    },
+    "profit": {
+      "name": "Profit after tax",
+      "label_in_rhp": "Restated profit for the year (A)",
+      "page": 94,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Sep 2026",
+          "fiscal_year": false,
+          "crore": 280.3
+        },
+        {
+          "period": "Sep 2025",
+          "fiscal_year": false,
+          "crore": 183.1
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 436.7
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 249.6
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": 156.1
+        }
+      ]
+    },
+    "equity": {
+      "name": "Total equity",
+      "label_in_rhp": "Total Equity",
+      "page": 93,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Sep 2026",
+          "fiscal_year": false,
+          "crore": 2178.4
+        },
+        {
+          "period": "Sep 2025",
+          "fiscal_year": false,
+          "crore": 1669.3
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 1912.3
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 1492.9
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": 1241.2
+        }
+      ]
+    }
+  },
+  "rejected": {},
+  "method": "PyMuPDF table extraction from the Summary of Restated Financial Information; no model calls"
+}

@@ -1,0 +1,125 @@
+{
+  "doc_id": "swara-baby-products",
+  "section_pages": [
+    92,
+    93,
+    94,
+    95
+  ],
+  "metrics": {
+    "revenue": {
+      "name": "Revenue from operations",
+      "label_in_rhp": "Revenue from operations",
+      "page": 94,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Jun 2026",
+          "fiscal_year": false,
+          "crore": 322.88
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 1163.9
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 942.98
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": 749.96
+        }
+      ]
+    },
+    "total_income": {
+      "name": "Total income",
+      "label_in_rhp": "Total income",
+      "page": 94,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Jun 2026",
+          "fiscal_year": false,
+          "crore": 334.83
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 1212.44
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 959.66
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": 766.61
+        }
+      ]
+    },
+    "profit": {
+      "name": "Profit after tax",
+      "label_in_rhp": "Profit for the year/period",
+      "page": 94,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Jun 2026",
+          "fiscal_year": false,
+          "crore": 16.61
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 95.59
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 80.67
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": 93.97
+        }
+      ]
+    },
+    "equity": {
+      "name": "Total equity",
+      "label_in_rhp": "Total equity",
+      "page": 93,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Jun 2026",
+          "fiscal_year": false,
+          "crore": 570.47
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 553.22
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 399.92
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": 319.36
+        }
+      ]
+    }
+  },
+  "rejected": {},
+  "method": "PyMuPDF table extraction from the Summary of Restated Financial Information; no model calls"
+}

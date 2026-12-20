@@ -1,0 +1,125 @@
+{
+  "doc_id": "hotel-polo-towers",
+  "section_pages": [
+    72,
+    73,
+    74,
+    75
+  ],
+  "metrics": {
+    "revenue": {
+      "name": "Revenue from operations",
+      "label_in_rhp": "Revenue From Operations",
+      "page": 74,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Jun 2026",
+          "fiscal_year": false,
+          "crore": 38.89
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 131.26
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 117.97
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": 89.93
+        }
+      ]
+    },
+    "total_income": {
+      "name": "Total income",
+      "label_in_rhp": "Total Income",
+      "page": 74,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Jun 2026",
+          "fiscal_year": false,
+          "crore": 40.39
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 137.14
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 123.62
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": 96.77
+        }
+      ]
+    },
+    "profit": {
+      "name": "Profit after tax",
+      "label_in_rhp": "Restated Profit/(loss) after tax for the period",
+      "page": 74,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Jun 2026",
+          "fiscal_year": false,
+          "crore": 9.58
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 21.67
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 22.09
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": 12.0
+        }
+      ]
+    },
+    "equity": {
+      "name": "Total equity",
+      "label_in_rhp": "Total equity",
+      "page": 73,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Jun 2026",
+          "fiscal_year": false,
+          "crore": 138.02
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 129.82
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 113.0
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": 103.23
+        }
+      ]
+    }
+  },
+  "rejected": {},
+  "method": "PyMuPDF table extraction from the Summary of Restated Financial Information; no model calls"
+}

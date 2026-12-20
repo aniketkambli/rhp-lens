@@ -1,17 +1,20 @@
 import { useState } from 'react'
-import { useParams } from 'react-router'
+import { useParams, useSearchParams } from 'react-router'
 import { Ask } from '../components/Ask'
+import { FinancialsTab } from '../components/Financials'
 import { CountStrip, Severity } from '../components/Severity'
 import { SourceChip, Viewer, type Target } from '../components/Viewer'
 import { api, type Doc } from '../lib/api'
 import { useFetch } from '../lib/useFetch'
 
-type Tab = 'flags' | 'ask' | 'contents'
+type Tab = 'flags' | 'financials' | 'ask' | 'contents'
+const TABS: Tab[] = ['flags', 'financials', 'ask', 'contents']
 
 export default function DocumentPage() {
   const { id = '' } = useParams()
   const { data: doc, error } = useFetch(() => api.document(id), [id])
-  const [tab, setTab] = useState<Tab>('flags')
+  const [params] = useSearchParams()
+  const [tab, setTab] = useState<Tab>(() => (TABS.find((t) => t === params.get('tab')) ?? 'flags'))
   const [target, setTarget] = useState<Target | null>(null)
   const [drawer, setDrawer] = useState(false)
 
@@ -32,6 +35,7 @@ export default function DocumentPage() {
             {(
               [
                 ['flags', 'Red flags'],
+                ['financials', 'Financials'],
                 ['ask', 'Ask the RHP'],
                 ['contents', 'Contents'],
               ] as [Tab, string][]
@@ -48,6 +52,7 @@ export default function DocumentPage() {
             ))}
           </div>
           {tab === 'flags' && <Flags doc={doc} open={open} />}
+          {tab === 'financials' && <FinancialsTab docId={doc.id} open={open} />}
           {tab === 'ask' && <Ask doc={doc} open={open} />}
           {tab === 'contents' && <Contents doc={doc} open={open} />}
         </div>

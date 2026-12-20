@@ -1,0 +1,125 @@
+{
+  "doc_id": "sagar-defence-engineering",
+  "section_pages": [
+    71,
+    72,
+    73,
+    74
+  ],
+  "metrics": {
+    "revenue": {
+      "name": "Revenue from operations",
+      "label_in_rhp": "Revenue from Operations",
+      "page": 73,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Sep 2026",
+          "fiscal_year": false,
+          "crore": 222.24
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 254.59
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 103.88
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": 39.5
+        }
+      ]
+    },
+    "total_income": {
+      "name": "Total income",
+      "label_in_rhp": "Total Income (I+II)",
+      "page": 73,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Sep 2026",
+          "fiscal_year": false,
+          "crore": 231.26
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 264.95
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 119.01
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": 40.09
+        }
+      ]
+    },
+    "profit": {
+      "name": "Profit after tax",
+      "label_in_rhp": "Restated Profit After Tax",
+      "page": 73,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Sep 2026",
+          "fiscal_year": false,
+          "crore": 101.61
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 87.9
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 30.86
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": -6.26
+        }
+      ]
+    },
+    "equity": {
+      "name": "Total equity",
+      "label_in_rhp": "Total Equity (A)",
+      "page": 72,
+      "unit_in_rhp": "million",
+      "points": [
+        {
+          "period": "Sep 2026",
+          "fiscal_year": false,
+          "crore": 651.8
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 451.44
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 267.98
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": -1.44
+        }
+      ]
+    }
+  },
+  "rejected": {},
+  "method": "PyMuPDF table extraction from the Summary of Restated Financial Information; no model calls"
+}

@@ -107,10 +107,38 @@ export const api = {
   documents: () => get<DocListItem[]>('/documents'),
   document: (id: string) => get<Doc>(`/documents/${id}`),
   evals: () => get<EvalSummary>('/eval'),
+  financials: (id: string) => get<Financials>(`/documents/${id}/financials`).catch((): Financials => ({ available: false })),
+  compare: () => get<CompareRow[]>('/compare'),
   pageUrl: (doc: string, page: number, chunk?: number) =>
     STATIC
       ? `/data/pages/${doc}/${page}${chunk ? `-c${chunk}` : ''}.jpg`
       : `/api/documents/${doc}/pages/${page}.png${chunk ? `?chunk=${chunk}` : ''}`,
+}
+
+export interface FinPoint { period: string; fiscal_year: boolean; crore: number | null }
+export interface FinMetric { name: string; label_in_rhp: string; page: number; unit_in_rhp: string; points: FinPoint[] }
+export interface Financials {
+  available: boolean
+  section_pages?: number[]
+  metrics?: Partial<Record<'revenue' | 'total_income' | 'profit' | 'equity' | 'borrowings', FinMetric>>
+  rejected?: Record<string, string>
+}
+
+export interface CompareRow {
+  id: string
+  company: string
+  sector: string | null
+  total_offer_size: string | null
+  counts: Counts | null
+  fiscal_year: string | null
+  revenue_label: string | null
+  revenue: number | null
+  growth: number | null
+  profit: number | null
+  margin: number | null
+  equity: number | null
+  equity_period: string | null
+  pages: number[]
 }
 
 export interface EvalSummary {

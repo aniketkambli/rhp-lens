@@ -66,6 +66,23 @@ def document(doc_id: str) -> dict[str, Any]:
     return doc
 
 
+@app.get("/api/documents/{doc_id}/financials")
+def financials(doc_id: str) -> dict[str, Any]:
+    """Figures read from the RHP's restated financial summary tables (rhplens/financials.py)."""
+    from .financials import load
+
+    fin = load(doc_id) if re.fullmatch(r"[a-z0-9-]+", doc_id) else None
+    return {"available": bool(fin and fin["metrics"]), **(fin or {})}
+
+
+@app.get("/api/compare")
+def compare() -> list[dict[str, Any]]:
+    """All IPOs side by side: financials from the tables, offer size and red-flag counts."""
+    from .financials import compare_row, load
+
+    return [compare_row(d, load(d["id"])) for d in documents()]
+
+
 @lru_cache(maxsize=16)
 def _pdf(doc_id: str) -> fitz.Document:
     path = settings().data_dir / "raw" / f"{doc_id}.pdf"

@@ -30,6 +30,18 @@ has Claude answer only from them, with a check that every sentence is backed by 
 5. **Red-flag report.** Seven areas, each with its own chapters, search queries and instructions. Claude
    returns structured flags (severity, finding, why it matters, citations), which are resolved back to
    page numbers and excerpts.
+6. **Financial charts, without AI** (`rhplens/financials.py`). The parser finds the "Summary of
+   Restated Financial Information" pages and reads their tables with PyMuPDF: revenue, total income,
+   profit after tax and total equity for the last three fiscal years and the latest part year, with
+   the unit (lakhs or millions) read from the table header and converted to ₹ crore. A number is kept
+   only when it passes consistency checks (one value per period, revenue no larger than total income,
+   profit no larger than income); otherwise it is left out rather than guessed. 7 of the 9 RHPs give
+   full figures; the other 2 print this summary as text, not tables, and say so.
+   Where the two methods overlap, the table figures match the headline figures Claude extracted for
+   the issue summary, with one exception: for Hotel Polo Towers Claude read the quarter's total income
+   as ₹9,085 million, while the table says ₹404 million (which its stated profit and margin confirm).
+7. **Compare page.** All IPOs side by side: latest fiscal year revenue, growth, profit, margin and
+   equity from the tables, next to each one's red-flag counts, sortable by any column.
 
 Every request is traced in [llm-lens](https://github.com/aniketkambli/llm-lens): retrieval timings,
 reranking, the model call, tokens and cost. The model is a setting (`RHP_MODEL`, default
@@ -103,6 +115,7 @@ reranking models are downloaded at build time; the build needs the llm-lens SDK 
 | `rhplens/retrieve.py` | Keyword, vector and hybrid search with fusion and reranking |
 | `rhplens/answer.py` | Cited, streamed answers and the citation check |
 | `rhplens/redflags.py` | Issue summary and the seven-area red-flag report |
+| `rhplens/financials.py` | Financial summary tables read without AI, and the comparison rows |
 | `rhplens/api.py` | FastAPI: documents, page images with highlights, streaming answers |
 | `evals/` | Dataset, retrieval and answer evals |
 | `web/` | React front end |
@@ -110,4 +123,6 @@ reranking models are downloaded at build time; the build needs the llm-lens SDK 
 ## Limits
 
 - Text-based PDFs only. Some RHPs on SEBI's site are mostly scanned images; those were left out.
+- Financial charts cover RHPs whose financial summary is a real table; text-layout summaries are
+  skipped, not guessed.
 - Not investment advice. The report points at what to read in the RHP; it does not rate the IPO.

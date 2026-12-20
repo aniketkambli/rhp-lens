@@ -1,0 +1,97 @@
+{
+  "doc_id": "appl-containers",
+  "section_pages": [
+    85,
+    86,
+    88,
+    89
+  ],
+  "metrics": {
+    "revenue": {
+      "name": "Revenue from operations",
+      "label_in_rhp": "Revenue from Operations",
+      "page": 88,
+      "unit_in_rhp": "lakh",
+      "points": [
+        {
+          "period": "Jun 2026",
+          "fiscal_year": false,
+          "crore": 27.5
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 117.56
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 325.82
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": 243.94
+        }
+      ]
+    },
+    "total_income": {
+      "name": "Total income",
+      "label_in_rhp": "Total Income",
+      "page": 88,
+      "unit_in_rhp": "lakh",
+      "points": [
+        {
+          "period": "Jun 2026",
+          "fiscal_year": false,
+          "crore": 28.94
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 121.23
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 328.94
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": 244.77
+        }
+      ]
+    },
+    "profit": {
+      "name": "Profit after tax",
+      "label_in_rhp": "PROFIT/(LOSS) FOR THE PERIOD",
+      "page": 88,
+      "unit_in_rhp": "lakh",
+      "points": [
+        {
+          "period": "Jun 2026",
+          "fiscal_year": false,
+          "crore": 3.33
+        },
+        {
+          "period": "FY26",
+          "fiscal_year": true,
+          "crore": 15.74
+        },
+        {
+          "period": "FY25",
+          "fiscal_year": true,
+          "crore": 51.92
+        },
+        {
+          "period": "FY24",
+          "fiscal_year": true,
+          "crore": 26.19
+        }
+      ]
+    }
+  },
+  "rejected": {},
+  "method": "PyMuPDF table extraction from the Summary of Restated Financial Information; no model calls"
+}

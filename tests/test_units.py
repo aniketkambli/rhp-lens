@@ -52,3 +52,22 @@ def test_rrf_rewards_agreement():
 
     fused = rrf([p(1), p(2), p(3)], [p(3), p(4), p(1)])
     assert [x.id for x in fused][:2] == [1, 3]
+
+
+def test_financial_table_parsing():
+    from rhplens.financials import _check, number, periods, row_values, unit
+
+    assert number("(1,234.50)") == -1234.5 and number("–") is None and number("9,681.22") == 9681.22
+    assert row_values(["9,429.76 7,412.10", "(12.00)", "-"]) == [9429.76, 7412.1, -12.0, None]
+    ps = periods("SUMMARY (₹ in million) Particulars September 30, 2026 31 March 2026 March 31, 2025 Fiscal 2024 Note: dated July 1, 2026")
+    assert [p["label"] for p in ps][:4] == ["Sep 2026", "FY26", "FY25", "FY24"]
+    assert [p["fiscal_year"] for p in ps][:4] == [False, True, True, True]
+    assert unit("(All amounts are in ₹ in millions, unless otherwise stated)") == "million"
+    assert unit("(₹ in Lakhs)") == "lakh"
+    per = [{"key": "a"}, {"key": "b"}]
+    found = {
+        "total_income": {"values": [100.0, 90.0], "periods": per, "unit": "million"},
+        "revenue": {"values": [120.0, 80.0], "periods": per, "unit": "million"},  # above total income: wrong row
+        "profit": {"values": [10.0, 9.0], "periods": per, "unit": "million"},
+    }
+    assert set(_check(found)["rejected"]) == {"revenue"}
