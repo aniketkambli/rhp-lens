@@ -8,7 +8,9 @@ export const crore = (v: number | null | undefined, digits = 1) =>
 /** Oldest first, so a chart reads left to right in time. Part-year periods go last. */
 function ordered(points: FinPoint[]): FinPoint[] {
   const full = points.filter((p) => p.fiscal_year).sort((a, b) => a.period.localeCompare(b.period))
-  const part = points.filter((p) => !p.fiscal_year)
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+  const when = (p: FinPoint) => { const [m, y] = p.period.split(' '); return Number(y) * 12 + MONTHS.indexOf(m) }
+  const part = points.filter((p) => !p.fiscal_year).sort((a, b) => when(a) - when(b))
   return [...full, ...part]
 }
 
