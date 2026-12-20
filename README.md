@@ -1,5 +1,7 @@
 # RHP Lens
 
+[![CI](https://github.com/aniketkambli/rhp-lens/actions/workflows/ci.yml/badge.svg)](https://github.com/aniketkambli/rhp-lens/actions/workflows/ci.yml)
+
 **Live demo:** https://rhp-lens.aniketkambli.site (a read-only snapshot; run it locally for the full app)
 
 Ask questions of an Indian IPO prospectus and get answers that cite the page they came from, plus a
@@ -80,6 +82,33 @@ or a bullet uncited. Medium effort moved it from 49% to 56% at no gain in correc
 runs at low effort; a larger model is a one-line setting (`RHP_MODEL`). The UI marks each answer
 grounded or not.
 
+### Evals in CI
+
+Every push and pull request runs, at no API cost:
+
+- `evals.check`: each saved answer run records a fingerprint of the answer prompt it tested. If the prompt
+  in `rhplens/answer.py` changed and the eval was not re-run, CI fails, so a prompt edit can't be merged on
+  old scores.
+- The [llm-lens eval gate](https://github.com/aniketkambli/llm-lens#eval-gate-in-ci) compares the saved
+  runs in `evals/results/` with the base branch's and fails if correctness, citation accuracy or refusal
+  drops by more than 2 points, listing the questions whose score fell.
+
+So the workflow for a prompt change is: edit, run `uv run python -m evals.run_eval answers` locally,
+commit the new results with the change, and let CI judge the scores.
+
+## Use it from Claude (MCP)
+
+`rhplens/mcp_server.py` is an MCP server, so Claude Desktop, Claude Code or any MCP client can research
+the IPOs directly: `list_ipos`, `get_ipo`, `get_red_flags` (by area and severity), `get_financials`,
+`compare_ipos` and `search_rhp` (the app's own hybrid search and rerank, with pages). No tool calls a
+model, so the client's model does the reading and answering and nothing is billed to this app.
+
+```bash
+claude mcp add rhp-lens -- uv run --directory /path/to/rhp-lens python -m rhplens.mcp_server
+```
+
+It reads the local database, so run the steps below first.
+
 ## Run it
 
 Needs Docker, [uv](https://docs.astral.sh/uv/) and Node 20+. Claude API access
@@ -117,7 +146,9 @@ reranking models are downloaded at build time; the build needs the llm-lens SDK 
 | `rhplens/redflags.py` | Issue summary and the seven-area red-flag report |
 | `rhplens/financials.py` | Financial summary tables read without AI, and the comparison rows |
 | `rhplens/api.py` | FastAPI: documents, page images with highlights, streaming answers |
-| `evals/` | Dataset, retrieval and answer evals |
+| `rhplens/mcp_server.py` | MCP server: IPO facts, red flags, financials, comparison and search as tools |
+| `evals/` | Dataset, retrieval and answer evals; `check.py` ties saved runs to the prompt |
+| `.github/workflows/ci.yml` | Tests, the prompt check, the eval gate and the web build |
 | `web/` | React front end |
 
 ## Limits

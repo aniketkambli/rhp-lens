@@ -71,3 +71,29 @@ def test_financial_table_parsing():
         "profit": {"values": [10.0, 9.0], "periods": per, "unit": "million"},
     }
     assert set(_check(found)["rejected"]) == {"revenue"}
+
+
+def test_mcp_tools():
+    """Needs the dev database with the RHPs ingested; skipped where there is none (CI)."""
+    import anyio
+    import pytest
+
+    from rhplens import db
+
+    try:
+        db.rows("SELECT 1 FROM documents LIMIT 1")
+    except Exception:
+        pytest.skip("no RHP Lens database")
+    from mcp.client import Client
+
+    from rhplens.mcp_server import server
+
+    async def go():
+        async with Client(server) as c:
+            ipos = (await c.call_tool("list_ipos", {})).structured_content["result"]
+            assert len(ipos) >= 9
+            flags = (await c.call_tool("get_red_flags", {"doc_id": ipos[0]["id"], "min_severity": "high"})).structured_content["result"]
+            assert flags and all(f["severity"] == "high" for a in flags for f in a["flags"])
+            assert (await c.call_tool("get_ipo", {"doc_id": "../x"})).is_error
+
+    anyio.run(go)

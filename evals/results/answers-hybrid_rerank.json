@@ -7,7 +7,8 @@
     "top_k": 8,
     "effort": "low",
     "prompt": "v2",
-    "retrieval": "hybrid_rerank"
+    "retrieval": "hybrid_rerank",
+    "prompt_sha": "61004c043b57"
   },
   "summary": {
     "items": 45,

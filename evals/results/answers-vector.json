@@ -5,7 +5,8 @@
   "config": {
     "retrieval": "vector",
     "model": "claude-haiku-5-5",
-    "top_k": 8
+    "top_k": 8,
+    "prompt_sha": "61004c043b57"
   },
   "summary": {
     "items": 45,

@@ -16,6 +16,7 @@ from pathlib import Path
 
 import llmlens
 
+from evals.check import current as prompt_fingerprint
 from rhplens.answer import answer
 from rhplens.config import settings
 from rhplens.llm import client
@@ -119,7 +120,7 @@ def answers(modes=("vector", "hybrid_rerank")) -> list[dict]:
             dataset=data,
             task=lambda it, mode=mode: answer(it["input"]["question"], it["input"]["doc_id"], mode=mode),
             scorers=[judge, citation_accuracy, grounded, refusal],
-            config={"retrieval": mode, "model": s.model, "effort": s.effort or "low", "top_k": s.top_k},
+            config={"retrieval": mode, "model": s.model, "effort": s.effort or "low", "top_k": s.top_k, "prompt_sha": prompt_fingerprint()},
             dataset_name=f"rhp-qa-{len(data)}",
             concurrency=4,
         )

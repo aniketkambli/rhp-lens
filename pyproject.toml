@@ -9,6 +9,7 @@ dependencies = [
     "fastapi>=0.168.3",
     "fastembed>=0.10.0",
     "llmlens>=0.1.0",
+    "mcp>=2.4",
     "pgvector>=0.5.1",
     "psycopg[binary,pool]>=3.3.10",
     "pydantic-settings>=2.16.4",
