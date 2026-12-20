@@ -22,7 +22,7 @@ jobs:
         with:
           repository: aniketkambli/llm-lens
           path: llm-lens
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: uv sync --frozen
       - run: uv run pytest -q
       - name: Saved evals match the prompt in the code
